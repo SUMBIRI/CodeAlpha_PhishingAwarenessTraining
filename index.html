@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing Awareness Training</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6fa;--card:#fff;--ink:#14213d;--line:#c9d3e3;--accent:#1d4ed8;--bad:#b42318;--good:#17693a;--mark:#ffe58a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101a2e;--card:#18243d;--ink:#e8eefb;--line:#34466b;--accent:#8ab0ff;--bad:#ff9b91;--good:#7fdba2;--mark:#5c4a00}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:44rem;margin:auto;padding:1.5rem}
+h1{font-size:2.2rem;line-height:1.15}h2{margin-top:2.5rem}
+a{color:var(--accent)}
+.mail,fieldset{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;margin:0 0 1rem}
+.mail{overflow-wrap:anywhere}
+mark{background:var(--mark);color:inherit}
+label{display:block;padding:.3rem 0;cursor:pointer}
+button{font:inherit;padding:.6rem 1.2rem;border:0;border-radius:6px;background:var(--accent);color:var(--bg);cursor:pointer}
+.ok{color:var(--good)}.no{color:var(--bad)}
+</style>
+</head>
+<body>
+<main>
+<h1>Think before you click</h1>
+<p>Phishing is when an attacker pretends to be someone you trust to steal passwords, money or information, or to get you to install harmful software.</p>
+
+<h2>Spot the warning signs</h2>
+<p>This is a made-up example. The highlighted parts give it away.</p>
+<div class="mail">
+<p><b>From:</b> Your Bank &lt;<mark>security@yourbank-verify.example</mark>&gt;<br><b>Subject:</b> <mark>URGENT: account closes in 24 hours</mark></p>
+<p><mark>Dear Customer,</mark> we noticed unusual activity. <mark>Send your PIN and OTP</mark> or click <mark>http://yourbank.login-check.example</mark> to keep your account.</p>
+</div>
+<ul>
+<li>The sender's domain is not the organisation's real one.</li>
+<li>It pushes you to act fast and uses a general greeting.</li>
+<li>It asks for secrets. Banks should never ask for your PIN or OTP by message.</li>
+<li>The link leads somewhere else. Hover over it, or long-press on a phone, to check.</li>
+</ul>
+
+<h2>Recognise fake websites</h2>
+<ul>
+<li>Check the spelling of the address, such as <b>rn</b> posing as <b>m</b>.</li>
+<li>Read the domain from the right: in <b>yourbank.login-check.example</b>, the site is really login-check.example.</li>
+<li>A padlock only means the connection is encrypted. Fake sites can have one too.</li>
+<li>Type important addresses yourself or use a saved bookmark.</li>
+</ul>
+
+<h2>Social engineering tactics</h2>
+<ul>
+<li><b>Urgency and fear:</b> "Your account will be blocked today."</li>
+<li><b>Authority:</b> posing as your boss, bank or IT team.</li>
+<li><b>Greed:</b> prizes, grants and job offers that ask for a fee.</li>
+<li><b>Pretexting:</b> a believable story to get information, often by phone.</li>
+<li><b>Other channels:</b> text messages (smishing), calls (vishing) and QR codes (quishing).</li>
+</ul>
+
+<h2>Real-world examples</h2>
+<ul>
+<li><b>2016:</b> John Podesta, a US campaign chairman, had his emails stolen after a fake Google security alert.</li>
+<li><b>2013 to 2015:</b> a scammer posing as a hardware supplier tricked Google and Facebook into paying over $100 million on fake invoices.</li>
+<li><b>2020:</b> attackers phoned Twitter staff, gained access to internal tools and hijacked well-known accounts.</li>
+</ul>
+
+<h2>Stay safe</h2>
+<ul>
+<li>Pause, then confirm requests using a number or website you already know.</li>
+<li>Never share passwords, PINs or OTPs.</li>
+<li>Use a different password for each account and turn on multi-factor authentication.</li>
+<li>Keep devices updated.</li>
+<li>If you clicked: change the password, contact your bank or IT team, and report it.</li>
+</ul>
+
+<h2>Quiz</h2>
+<form id="quiz"></form>
+<button id="check">Check my answers</button>
+<button id="reset">Try again</button>
+<p id="score" role="status"></p>
+</main>
+<script>
+// Each entry: question, options, index of the correct option, explanation
+const Q=[
+["A message says your account closes in 1 hour unless you click a link. What do you do?",["Click quickly","Open the official app or site yourself","Reply with your details"],1,"Go there yourself; urgency is a warning sign."],
+["Which site does paypal.secure-login.example belong to?",["paypal","secure-login.example","Both of them"],1,"The real domain is read from the right."],
+["A caller from 'IT' asks for your OTP. What do you do?",["Share it, they are IT","Share half of it","Refuse and report the call"],2,"Nobody genuine needs your OTP."],
+["Does a padlock prove a website is genuine?",["Yes, always","No, it only shows encryption","Only on phones"],1,"Fake sites can use HTTPS too."],
+["Your boss emails from a new address asking for urgent gift cards. What do you do?",["Buy them","Confirm using a known phone number","Forward it to friends"],1,"Verify through a channel you already trust."]
+];
+const quiz=document.getElementById("quiz");
+quiz.innerHTML=Q.map((q,i)=>`<fieldset><legend>${i+1}. ${q[0]}</legend>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")}<div id="f${i}"></div></fieldset>`).join("");
+document.getElementById("check").onclick=()=>{
+  let score=0;
+  Q.forEach((q,i)=>{
+    const picked=quiz.querySelector(`input[name=q${i}]:checked`);
+    const right=picked && Number(picked.value)===q[2];
+    if(right) score++;
+    const f=document.getElementById("f"+i);
+    f.className=right?"ok":"no";
+    f.textContent=(right?"Correct. ":picked?"Not quite. ":"Not answered. ")+q[3];
+  });
+  document.getElementById("score").textContent=`You scored ${score} out of ${Q.length}.`;
+};
+document.getElementById("reset").onclick=()=>{
+  quiz.reset();
+  Q.forEach((q,i)=>document.getElementById("f"+i).textContent="");
+  document.getElementById("score").textContent="";
+};
+</script>
+</body>
+</html>
