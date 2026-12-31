@@ -4,3 +4,4 @@ A one-page online module covering phishing emails, fake websites, social enginee
 
 ## Run
 Download `index.html` and open it in any web browser.
+Live page: https://sumbiri.github.io/CodeAlpha_PhishingAwarenessTraining/
